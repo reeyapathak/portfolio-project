@@ -1,199 +1,307 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Resume</title>
-<style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Resume / CV of Riya Pathak — Frontend Developer, UI Designer and BSc CSIT student.">
+    <title>Resume | Riya Pathak</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
+        :root {
+            --ink: #3a3630;
+            --muted: #6e675d;
+            --accent: #b5482a;
+            --secondary: #2f5d50;
+            --line: #ddd6c7;
+            --chip: #f0ebe0;
+        }
 
-body{
-    font-family:Arial, sans-serif;
-    background:#f5f5f5;
-    color:#333;
-    padding:40px;
-}
+        body {
+            font-family: Arial, "Segoe UI", sans-serif;
+            background: #e8e3d7;
+            color: var(--ink);
+            line-height: 1.6;
+            padding: 32px 16px;
+        }
 
-.resume-container{
-    max-width:900px;
-    margin:auto;
-    background:white;
-    padding:40px;
-    border-radius:10px;
-    box-shadow:0 0 15px rgba(0,0,0,0.1);
-}
+        .toolbar {
+            max-width: 900px;
+            margin: 0 auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
 
-.header{
-    text-align:center;
-    border-bottom:2px solid #ddd;
-    padding-bottom:20px;
-    margin-bottom:30px;
-}
+        .toolbar p {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
 
-.header h1{
-    font-size:36px;
-    margin-bottom:10px;
-}
+        .print-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            background: var(--accent);
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.25s ease, transform 0.25s ease;
+        }
 
-.header p{
-    color:#666;
-    margin-bottom:5px;
-}
+        .print-btn:hover {
+            background: #99391f;
+            transform: translateY(-2px);
+        }
 
-.section{
-    margin-bottom:35px;
-}
+        .resume-container {
+            max-width: 900px;
+            margin: auto;
+            background: #fff;
+            padding: 48px 52px;
+            border-radius: 12px;
+            box-shadow: 0 12px 35px rgba(15, 23, 42, 0.12);
+        }
 
-.section h2{
-    color:#ff9800;
-    border-bottom:2px solid #ff9800;
-    padding-bottom:8px;
-    margin-bottom:20px;
-}
+        .header {
+            text-align: center;
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 22px;
+            margin-bottom: 30px;
+        }
 
-.item{
-    margin-bottom:20px;
-}
+        .header h1 {
+            font-size: 2.25rem;
+            letter-spacing: -0.02em;
+            color: #1a1916;
+            margin-bottom: 6px;
+        }
 
-.item h3{
-    margin-bottom:5px;
-}
+        .role {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 12px;
+        }
 
-.item span{
-    color:#888;
-    font-size:14px;
-}
+        .contact-line {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 6px 18px;
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
 
-.skills{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:15px;
-}
+        .contact-line a {
+            color: var(--ink);
+            text-decoration: none;
+        }
 
-.skill{
-    background:#f1f1f1;
-    padding:12px;
-    text-align:center;
-    border-radius:5px;
-}
+        .contact-line a:hover { text-decoration: underline; }
 
-ul{
-    margin-left:20px;
-}
+        .section { margin-bottom: 28px; }
 
-li{
-    margin-bottom:8px;
-}
+        .section h2 {
+            color: var(--accent);
+            border-bottom: 2px solid var(--line);
+            padding-bottom: 6px;
+            margin-bottom: 14px;
+            font-size: 1.12rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
 
-@media(max-width:768px){
-    body{
-        padding:15px;
-    }
+        .section > p { font-size: 0.95rem; }
 
-    .resume-container{
-        padding:20px;
-    }
+        .item { margin-bottom: 16px; }
+        .item:last-child { margin-bottom: 0; }
 
-    .skills{
-        grid-template-columns:repeat(2,1fr);
-    }
-}
+        .item-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 4px 16px;
+        }
 
-@media(max-width:500px){
-    .skills{
-        grid-template-columns:1fr;
-    }
-}
+        .item h3 { font-size: 1rem; color: #1a1916; }
 
-</style>
+        .item span {
+            color: var(--secondary);
+            font-size: 0.82rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .item p {
+            font-size: 0.92rem;
+            color: var(--muted);
+        }
+
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .skill {
+            background: var(--chip);
+            padding: 10px 12px;
+            text-align: center;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        ul {
+            margin-left: 20px;
+        }
+
+        li {
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+        }
+
+        .print-help {
+            max-width: 900px;
+            margin: 18px auto 0;
+            padding: 14px 18px;
+            background: #fff;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+
+        .print-help strong { color: var(--ink); }
+
+        @media (max-width: 768px) {
+            body { padding: 16px 10px; }
+            .resume-container { padding: 28px 22px; }
+            .header h1 { font-size: 1.8rem; }
+            .skills { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        @media (max-width: 500px) {
+            .skills { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media print {
+            body {
+                background: #fff;
+                padding: 0;
+            }
+            .toolbar, .print-help { display: none !important; }
+            .resume-container {
+                max-width: none;
+                padding: 0;
+                border-radius: 0;
+                box-shadow: none;
+            }
+            .section, .item { break-inside: avoid; }
+            a { color: var(--ink) !important; text-decoration: none !important; }
+        }
+    </style>
 </head>
-
 <body>
 
-<div class="resume-container">
-    <div class="header">
-        <h1>Riya Pathak</h1>
-        <p>Frontend Developer | UI Designer | Student</p>
-        <p>Email: reeyapathak@gmail.com</p>
-        <p>Phone: +977-9819198902</p>
-        <p>Kathmandu, Nepal</p>
-
+    <div class="toolbar">
+        <p>Riya Pathak — Curriculum Vitae</p>
+        <button class="print-btn" id="print-resume" type="button">Print / Save as PDF</button>
     </div>
 
-    <div class="section">
-        <h2>Profile Summary</h2>
-        <p>
-            Passionate and motivated web developer with
-            experience in creating responsive websites
-            using HTML and CSS. Interested
-            in UI/UX design, frontend development and
-            modern web technologies.
-        </p>
-    </div>
+    <main class="resume-container">
+        <header class="header">
+            <h1>Riya Pathak</h1>
+            <p class="role">Frontend Developer | UI Designer | Student</p>
+            <div class="contact-line">
+                <a href="mailto:reeyapathak@gmail.com">reeyapathak@gmail.com</a>
+                <span>|</span>
+                <a href="tel:+9779819198902">+977-9819198902</a>
+                <span>|</span>
+                <span>Kathmandu, Nepal</span>
+            </div>
+        </header>
 
-    <div class="section">
-        <h2>Education</h2>
-        <div class="item">
-            <h3>BSc CSIT</h3>
-            <span>2023 - Present</span>
+        <section class="section">
+            <h2>Profile Summary</h2>
             <p>
-                Tribhuvan University
+                Passionate and motivated web developer with experience in creating responsive
+                websites using HTML and CSS. Interested in UI/UX design, frontend development
+                and modern web technologies. Currently pursuing BSc CSIT at Tribhuvan University.
             </p>
-        </div>
+        </section>
 
-        <div class="item">
-            <h3>Higher Secondary Education (+2)</h3>
-            <span>2021 - 2023</span>
-            <p>
-                Science Stream
-            </p>
-        </div>
-    </div>
+        <section class="section">
+            <h2>Education</h2>
+            <div class="item">
+                <div class="item-head">
+                    <h3>BSc CSIT</h3>
+                    <span>2023 – Present</span>
+                </div>
+                <p>Tribhuvan University</p>
+            </div>
+            <div class="item">
+                <div class="item-head">
+                    <h3>Higher Secondary Education (+2)</h3>
+                    <span>2021 – 2023</span>
+                </div>
+                <p>Science Stream</p>
+            </div>
+        </section>
 
-    <div class="section">
-        <h2>Technical Skills</h2>
-        <div class="skills">
-            <div class="skill">HTML</div>
-            <div class="skill">CSS</div>
-            <div class="skill">SQL</div>
-            <div class="skill">MySQL</div>
-            <div class="skill">DBMS</div>
-            <div class="skill">Networking</div>
-            <div class="skill">Git</div>
-        </div>
-    </div>
+        <section class="section">
+            <h2>Technical Skills</h2>
+            <div class="skills">
+                <div class="skill">HTML</div>
+                <div class="skill">CSS</div>
+                <div class="skill">JavaScript</div>
+                <div class="skill">SQL</div>
+                <div class="skill">MySQL</div>
+                <div class="skill">DBMS</div>
+                <div class="skill">Networking</div>
+                <div class="skill">Git</div>
+            </div>
+        </section>
 
-    <div class="section">
-        <h2>Projects</h2>
-        <ul>
-            <li>Personal Portfolio Website</li>
-            <li>Library Management System</li>
-        </ul>
+        <section class="section">
+            <h2>Projects</h2>
+            <ul>
+                <li><strong>Personal Portfolio Website:</strong> Responsive portfolio built with semantic HTML, CSS and vanilla JavaScript, featuring an interactive project showcase and validated contact form.</li>
+                <li><strong>Hospital Insurance Management System:</strong> Academic database project covering patient records, insurance policies, claims, queries and DBMS concepts.</li>
+            </ul>
+        </section>
 
-    </div>
+        <section class="section">
+            <h2>Achievements &amp; Training</h2>
+            <ul>
+                <li>Completed Web Development Training.</li>
+                <li>Built multiple academic projects.</li>
+            </ul>
+        </section>
 
-    <div class="section">
-        <h2>Achievements</h2>
-        <ul>
-            <li>Completed Web Development Training.</li>
-            <li>Built Multiple Academic Projects.</li>
-        </ul>
+        <section class="section">
+            <h2>Languages</h2>
+            <ul>
+                <li>English</li>
+                <li>Nepali</li>
+                <li>Hindi</li>
+            </ul>
+        </section>
+    </main>
 
-    </div>
+    <aside class="print-help" id="print-help">
+        <strong>To save as PDF:</strong> click "Print / Save as PDF" above, then choose
+        <strong>"Save as PDF"</strong> as the destination in your browser's print dialog.
+    </aside>
 
-    <div class="section">
-        <h2>Languages</h2>
-        <ul>
-            <li>English</li>
-            <li>Nepali</li>
-            <li>Hindi</li>
-        </ul>
-    </div>
-</div>
+    <script src="script.js"></script>
 </body>
 </html>

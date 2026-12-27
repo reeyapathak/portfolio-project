@@ -1,170 +1,489 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Personal Portfolio</title>
-
+    <meta name="description" content="Riya Pathak — Frontend Developer, UI Designer and BSc CSIT student based in Kathmandu, Nepal. Explore my skills, education and featured web projects.">
+    <meta name="author" content="Riya Pathak">
+    <meta name="theme-color" content="#f6f3ec">
+    <title>Riya Pathak | Frontend Developer &amp; UI Designer</title>
     <link rel="stylesheet" href="mystyle.css">
 </head>
-
 <body>
-    <header>
-        <nav>
-            <div class="logo">
-                Riya's Portfolio
-            </div>
-            <ul>
-                <li><a href="#hero">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#resume">Resume</a></li>
-                <li><a href="#portfolio">Works</a></li>
-                <li><a href="#contact">Contact</a></li>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Reading progress indicator -->
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+    <header class="site-header" id="site-header">
+        <nav class="nav container" aria-label="Main navigation">
+            <a class="logo" href="#hero">
+                <span class="logo-mark" aria-hidden="true">RP</span>
+                <span class="logo-text">Riya Pathak<span class="logo-sub">Portfolio</span></span>
+            </a>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#hero" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#resume" class="nav-link">Education</a></li>
+                <li><a href="#portfolio" class="nav-link">Works</a></li>
+                <li><a href="#frame" class="nav-link">Resume</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
             </ul>
+
+            <div class="nav-actions">
+                <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Toggle theme">
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+                    </svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+
+                <button class="icon-btn menu-toggle" id="menu-toggle" type="button"
+                        aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
         </nav>
     </header>
 
-
-    <section id="hero">
-        <div class="overlay">
-            <h4>Hello</h4>
-            <h1>
-                I am Riya Pathak
-            </h1>
-            <p>
-                Frontend Developer | UI Designer | Student
-            </p>
-            <button>View My Work</button>
-        </div>
-    </section>
-
-
-    <section id="about">
-        <div class="about-left">
-          <img src="images/riya.jpg">
-        </div>
-
-        <div class="about-right">
-            <h2>About Me</h2>
-            <p>
-                I am a passionate web developer interested
-                in creating responsive and attractive websites.
-            </p>
-
-            <div class="info">
-                <p><strong>Name:</strong> Riya Pathak</p>
-                <p><strong>Email:</strong> reeyapathak@gmail.com</p>
-                <p><strong>Phone:</strong> +977-9819198902</p>
-                <p><strong>Location:</strong> Kathmandu</p>
+    <main id="main">
+        <!-- ================= HERO ================= -->
+        <section id="hero" class="hero">
+            <div class="hero-overlay" aria-hidden="true"></div>
+            <div class="container hero-content">
+                <p class="eyebrow hero-eyebrow">Hello, I'm</p>
+                <h1>Riya Pathak</h1>
+                <p class="hero-role">Frontend Developer <span aria-hidden="true">|</span> UI Designer <span aria-hidden="true">|</span> Student</p>
+                <p class="hero-intro">
+                    I build clean, responsive web experiences with semantic HTML, modern CSS
+                    and vanilla JavaScript — turning ideas into interfaces that feel effortless to use.
+                </p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="#portfolio">View My Work
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"></path></svg>
+                    </a>
+                    <a class="btn btn-outline" href="resume.html" target="_blank" rel="noopener">View Resume</a>
+                </div>
+                <ul class="hero-meta" aria-label="Quick details">
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> Kathmandu, Nepal</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg> BSc CSIT Student</li>
+                </ul>
             </div>
-        </div>
-    </section>
+            <a class="scroll-cue" href="#about" aria-label="Scroll to About section">
+                <span></span>
+            </a>
+        </section>
 
-
-    <section id="skills">
-        <h2>My Skills</h2>
-        <div class="skill-container">
-
-            <div class="skill-card">
-                HTML
-            </div>
-
-            <div class="skill-card">
-                CSS
-            </div>
-
-            <div class="skill-card">
-                SQL
-            </div>
-
-            <div class="skill-card">
-                DBMS
-            </div>
-
-            <div class="skill-card">
-                Networking
-            </div>
-
-        </div>
-    </section>
-
-
-    <section id="resume">
-        <h2>Education & Experience</h2>
-        <div class="resume-container">
-            <div class="education">
-                <h3>Education</h3>
-                <div class="box">
-                    <h4>BSc CSIT</h4>
-                    <p>2023 - Present</p>
+        <!-- ================= ABOUT ================= -->
+        <section id="about" class="section">
+            <div class="container about-grid">
+                <div class="about-visual reveal">
+                    <div class="portrait-frame">
+                        <img src="images/riya.jpg" alt="Portrait of Riya Pathak" loading="lazy">
+                    </div>
+                    <div class="portrait-caption">
+                        <strong>Riya Pathak</strong>
+                        <span>Frontend Developer &amp; UI Designer</span>
+                    </div>
                 </div>
 
-                <div class="box">
-                    <h4>+2 Science</h4>
-                    <p>2021 - 2023</p>
+                <div class="about-content reveal">
+                    <p class="eyebrow">Get to know me</p>
+                    <h2 class="section-title">About Me</h2>
+                    <p>
+                        I am a passionate web developer interested in creating responsive and
+                        attractive websites. As a BSc CSIT student, I enjoy combining design
+                        sensibility with sound engineering fundamentals to build interfaces that
+                        are both visually clear and easy to maintain.
+                    </p>
+                    <p>
+                        My work focuses on semantic markup, flexible layouts, accessible
+                        interactions and database fundamentals — and I am continuously learning
+                        and shipping small projects to sharpen my craft.
+                    </p>
+
+                    <dl class="info-grid">
+                        <div><dt>Name</dt><dd>Riya Pathak</dd></div>
+                        <div><dt>Email</dt><dd><a href="mailto:reeyapathak@gmail.com">reeyapathak@gmail.com</a></dd></div>
+                        <div><dt>Phone</dt><dd><a href="tel:+9779819198902">+977-9819198902</a></dd></div>
+                        <div><dt>Location</dt><dd>Kathmandu, Nepal</dd></div>
+                    </dl>
+
+                    <div class="tag-row" aria-label="Focus areas">
+                        <span class="chip">Responsive Design</span>
+                        <span class="chip">Semantic HTML</span>
+                        <span class="chip">Clean UI</span>
+                        <span class="chip">Accessibility</span>
+                    </div>
                 </div>
             </div>
 
+            <div class="container stats-grid reveal">
+                <div class="stat">
+                    <strong data-count="6">6</strong>
+                    <span>Featured Works</span>
+                </div>
+                <div class="stat">
+                    <strong data-count="2">2</strong>
+                    <span>Academic Projects</span>
+                </div>
+                <div class="stat">
+                    <strong data-count="7">7</strong>
+                    <span>Core Technical Skills</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SKILLS ================= -->
+        <section id="skills" class="section section-alt">
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="eyebrow">What I work with</p>
+                    <h2 class="section-title">My Skills</h2>
+                    <p class="section-lead">A practical toolkit for building responsive, well-structured websites and understanding the systems behind them.</p>
+                </div>
+
+                <!-- Adjust data-level (0–100) to match your own comfort with each skill -->
+                <div class="skills-grid">
+                    <article class="skill-group reveal">
+                        <div class="skill-group-head">
+                            <span class="skill-icon" aria-hidden="true">&lt;/&gt;</span>
+                            <h3>Frontend &amp; Design</h3>
+                        </div>
+                        <div class="skill-list">
+                            <div class="skill-item" data-level="90"><div class="skill-label"><span>HTML5</span><span class="skill-tier">Core</span></div><div class="skill-bar"><span></span></div></div>
+                            <div class="skill-item" data-level="88"><div class="skill-label"><span>CSS3 &amp; Responsive Layouts</span><span class="skill-tier">Core</span></div><div class="skill-bar"><span></span></div></div>
+                            <div class="skill-item" data-level="75"><div class="skill-label"><span>JavaScript (Vanilla)</span><span class="skill-tier">Working</span></div><div class="skill-bar"><span></span></div></div>
+                            <div class="skill-item" data-level="80"><div class="skill-label"><span>UI Design</span><span class="skill-tier">Working</span></div><div class="skill-bar"><span></span></div></div>
+                        </div>
+                    </article>
+
+                    <article class="skill-group reveal">
+                        <div class="skill-group-head">
+                            <span class="skill-icon" aria-hidden="true">{ }</span>
+                            <h3>Data &amp; CS Fundamentals</h3>
+                        </div>
+                        <div class="skill-list">
+                            <div class="skill-item" data-level="80"><div class="skill-label"><span>SQL</span><span class="skill-tier">Working</span></div><div class="skill-bar"><span></span></div></div>
+                            <div class="skill-item" data-level="78"><div class="skill-label"><span>MySQL</span><span class="skill-tier">Working</span></div><div class="skill-bar"><span></span></div></div>
+                            <div class="skill-item" data-level="75"><div class="skill-label"><span>DBMS</span><span class="skill-tier">Working</span></div><div class="skill-bar"><span></span></div></div>
+                            <div class="skill-item" data-level="65"><div class="skill-label"><span>Computer Networking</span><span class="skill-tier">Exploring</span></div><div class="skill-bar"><span></span></div></div>
+                        </div>
+                    </article>
+
+                    <article class="skill-group reveal">
+                        <div class="skill-group-head">
+                            <span class="skill-icon" aria-hidden="true">&#9881;</span>
+                            <h3>Tools &amp; Practices</h3>
+                        </div>
+                        <div class="skill-list">
+                            <div class="skill-item" data-level="70"><div class="skill-label"><span>Git &amp; Version Control</span><span class="skill-tier">Working</span></div><div class="skill-bar"><span></span></div></div>
+                            <div class="skill-item" data-level="80"><div class="skill-label"><span>Web Accessibility</span><span class="skill-tier">Working</span></div><div class="skill-bar"><span></span></div></div>
+                            <div class="skill-item" data-level="82"><div class="skill-label"><span>Problem Solving</span><span class="skill-tier">Working</span></div><div class="skill-bar"><span></span></div></div>
+                            <div class="skill-item" data-level="72"><div class="skill-label"><span>Technical Writing</span><span class="skill-tier">Exploring</span></div><div class="skill-bar"><span></span></div></div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= EDUCATION & EXPERIENCE ================= -->
+        <section id="resume" class="section">
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="eyebrow">My background</p>
+                    <h2 class="section-title">Education &amp; Experience</h2>
+                </div>
+
+                <div class="resume-grid">
+                    <div class="timeline-column reveal">
+                        <h3 class="column-heading">Education</h3>
+                        <div class="timeline">
+                            <article class="timeline-item">
+                                <span class="timeline-dot" aria-hidden="true"></span>
+                                <p class="timeline-date">2023 – Present</p>
+                                <h4>BSc CSIT</h4>
+                                <p class="timeline-place">Tribhuvan University</p>
+                                <p class="timeline-note">Bachelor of Science in Computer Information Technology</p>
+                            </article>
+                            <article class="timeline-item">
+                                <span class="timeline-dot" aria-hidden="true"></span>
+                                <p class="timeline-date">2021 – 2023</p>
+                                <h4>Higher Secondary Education (+2)</h4>
+                                <p class="timeline-place">Science Stream</p>
+                            </article>
+                        </div>
+                    </div>
+
+                    <div class="timeline-column reveal">
+                        <h3 class="column-heading">Projects &amp; Training</h3>
+                        <div class="timeline">
+                            <article class="timeline-item">
+                                <span class="timeline-dot" aria-hidden="true"></span>
+                                <p class="timeline-date">Featured Build</p>
+                                <h4>Personal Portfolio Website</h4>
+                                <p class="timeline-place">HTML · CSS · Vanilla JavaScript</p>
+                                <p class="timeline-note">Responsive, accessible portfolio with interactive project showcase and contact form.</p>
+                            </article>
+                            <article class="timeline-item">
+                                <span class="timeline-dot" aria-hidden="true"></span>
+                                <p class="timeline-date">Academic Project</p>
+                                <h4>Hospital Insurance Management System</h4>
+                                <p class="timeline-place">Database / DBMS</p>
+                            </article>
+                            <article class="timeline-item">
+                                <span class="timeline-dot" aria-hidden="true"></span>
+                                <p class="timeline-date">Training</p>
+                                <h4>Web Development Training</h4>
+                                <p class="timeline-place">Completed</p>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PORTFOLIO / WORKS ================= -->
+        <section id="portfolio" class="section section-alt">
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="eyebrow">Selected work</p>
+                    <h2 class="section-title">Recent Works</h2>
+                    <p class="section-lead">A selection of interfaces and academic builds. Click any card to see more details.</p>
+                </div>
+
+                <div class="filter-bar reveal" role="group" aria-label="Filter projects">
+                    <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All Works</button>
+                    <button class="filter-btn" type="button" data-filter="web" aria-pressed="false">Web &amp; UI</button>
+                    <button class="filter-btn" type="button" data-filter="academic" aria-pressed="false">Academic</button>
+                </div>
+
+                <!-- Tip: edit each card's title, description, tags and data-* attributes with your real project details -->
+                <div class="gallery" id="gallery">
+                    <article class="project reveal" data-category="web" data-title="Personal Portfolio Website"
+                             data-description="A responsive personal portfolio built with semantic HTML, CSS Grid and vanilla JavaScript. Features a mobile navigation menu, filterable project showcase, accessible detail modal and a validated contact form."
+                             data-tags="HTML5,CSS3,JavaScript,Responsive Design" data-demo="">
+                        <div class="project-image">
+                            <img src="images/p1.jpg" alt="Screenshot of featured work 01" loading="lazy">
+                            <span class="project-badge">Web &amp; UI</span>
+                        </div>
+                        <div class="project-body">
+                            <h3>Personal Portfolio Website</h3>
+                            <p>Responsive, accessible portfolio showcasing skills, education and projects.</p>
+                            <div class="project-tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span></div>
+                            <button class="project-btn" type="button">View Details
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"></path></svg>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="project reveal" data-category="academic" data-title="Hospital Insurance Management System"
+                             data-description="Academic database project for managing patient records, insurance policies and claims. Designed to practise relational tables, queries and core DBMS concepts."
+                             data-tags="SQL,MySQL,DBMS" data-demo="">
+                        <div class="project-image">
+                            <img src="images/p2.jpg" alt="Screenshot of Hospital Insurance Management System" loading="lazy">
+                            <span class="project-badge">Academic</span>
+                        </div>
+                        <div class="project-body">
+                            <h3>Hospital Insurance Management System</h3>
+                            <p>Database-driven academic project for patient, policy and claim records.</p>
+                            <div class="project-tags"><span>SQL</span><span>MySQL</span><span>DBMS</span></div>
+                            <button class="project-btn" type="button">View Details
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"></path></svg>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="project reveal" data-category="web" data-title="Featured Work 03"
+                             data-description="Responsive web interface focused on clean visual hierarchy, flexible layouts and accessible navigation. Add a short summary of your goal, role and outcome here."
+                             data-tags="HTML5,CSS3,UI Design" data-demo="">
+                        <div class="project-image">
+                            <img src="images/p3.jpg" alt="Screenshot of featured work 03" loading="lazy">
+                            <span class="project-badge">Web &amp; UI</span>
+                        </div>
+                        <div class="project-body">
+                            <h3>Featured Work 03</h3>
+                            <p>Responsive layout and interface design study.</p>
+                            <div class="project-tags"><span>HTML5</span><span>CSS3</span><span>UI Design</span></div>
+                            <button class="project-btn" type="button">View Details
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"></path></svg>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="project reveal" data-category="web" data-title="Featured Work 04"
+                             data-description="Responsive web interface focused on clean visual hierarchy, flexible layouts and accessible navigation. Add a short summary of your goal, role and outcome here."
+                             data-tags="HTML5,CSS3,Responsive Design" data-demo="">
+                        <div class="project-image">
+                            <img src="images/p4.jpg" alt="Screenshot of featured work 04" loading="lazy">
+                            <span class="project-badge">Web &amp; UI</span>
+                        </div>
+                        <div class="project-body">
+                            <h3>Featured Work 04</h3>
+                            <p>Clean, mobile-first page structure and styling.</p>
+                            <div class="project-tags"><span>HTML5</span><span>CSS3</span><span>Responsive</span></div>
+                            <button class="project-btn" type="button">View Details
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"></path></svg>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="project reveal" data-category="web" data-title="Featured Work 05"
+                             data-description="Responsive web interface focused on clean visual hierarchy, flexible layouts and accessible navigation. Add a short summary of your goal, role and outcome here."
+                             data-tags="HTML5,CSS3,UI Design" data-demo="">
+                        <div class="project-image">
+                            <img src="images/p5.jpg" alt="Screenshot of featured work 05" loading="lazy">
+                            <span class="project-badge">Web &amp; UI</span>
+                        </div>
+                        <div class="project-body">
+                            <h3>Featured Work 05</h3>
+                            <p>Interface design with a focus on readability and balance.</p>
+                            <div class="project-tags"><span>HTML5</span><span>CSS3</span><span>UI Design</span></div>
+                            <button class="project-btn" type="button">View Details
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"></path></svg>
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="project reveal" data-category="web" data-title="Featured Work 06"
+                             data-description="Responsive web interface focused on clean visual hierarchy, flexible layouts and accessible navigation. Add a short summary of your goal, role and outcome here."
+                             data-tags="HTML5,CSS3,JavaScript" data-demo="">
+                        <div class="project-image">
+                            <img src="images/p6.jpg" alt="Screenshot of featured work 06" loading="lazy">
+                            <span class="project-badge">Web &amp; UI</span>
+                        </div>
+                        <div class="project-body">
+                            <h3>Featured Work 06</h3>
+                            <p>Interactive page built with semantic markup and CSS.</p>
+                            <div class="project-tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span></div>
+                            <button class="project-btn" type="button">View Details
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"></path></svg>
+                            </button>
+                        </div>
+                    </article>
+                </div>
+
+                <p class="empty-state" id="empty-state" hidden>No projects in this category yet.</p>
+            </div>
+        </section>
+
+        <!-- ================= RESUME PREVIEW ================= -->
+        <section id="frame" class="section">
+            <div class="container">
+                <div class="section-head reveal">
+                    <p class="eyebrow">Curriculum Vitae</p>
+                    <h2 class="section-title">My Resume Preview</h2>
+                    <p class="section-lead">Open the full resume in a new tab, or use its print button to save a clean PDF copy for your applications.</p>
+                    <div class="hero-actions center-actions">
+                        <a class="btn btn-primary" href="resume.html" target="_blank" rel="noopener">Open Full Resume</a>
+                        <a class="btn btn-outline" href="resume.html#print-help" target="_blank" rel="noopener">How to Save as PDF</a>
+                    </div>
+                </div>
+                <div class="resume-frame-wrap reveal">
+                    <iframe src="resume.html" title="Resume preview of Riya Pathak" loading="lazy"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= CONTACT ================= -->
+        <section id="contact" class="section section-alt">
+            <div class="container contact-grid">
+                <div class="contact-info reveal">
+                    <p class="eyebrow">Let's connect</p>
+                    <h2 class="section-title">Contact Me</h2>
+                    <p class="section-lead">Have a project, internship opportunity or question? Send me a message — I'd be happy to hear from you.</p>
+
+                    <ul class="contact-list">
+                        <li>
+                            <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><path d="M22 6l-10 7L2 6"></path></svg></span>
+                            <div><span>Email</span><a href="mailto:reeyapathak@gmail.com">reeyapathak@gmail.com</a></div>
+                        </li>
+                        <li>
+                            <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></span>
+                            <div><span>Phone</span><a href="tel:+9779819198902">+977-9819198902</a></div>
+                        </li>
+                        <li>
+                            <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></span>
+                            <div><span>Location</span><p>Kathmandu, Nepal</p></div>
+                        </li>
+                    </ul>
+                </div>
+
+                <form class="contact-form reveal" id="contact-form" novalidate>
+                    <div class="form-row">
+                        <div class="field">
+                            <label for="name">Your Name</label>
+                            <input id="name" name="name" type="text" placeholder="e.g. Alex Sharma" autocomplete="name" required>
+                            <small class="error" id="name-error" aria-live="polite"></small>
+                        </div>
+                        <div class="field">
+                            <label for="email">Your Email</label>
+                            <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+                            <small class="error" id="email-error" aria-live="polite"></small>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="subject">Subject</label>
+                        <input id="subject" name="subject" type="text" placeholder="What is this about?" required>
+                        <small class="error" id="subject-error" aria-live="polite"></small>
+                    </div>
+                    <div class="field">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" placeholder="Write your message here..." rows="6" required></textarea>
+                        <small class="error" id="message-error" aria-live="polite"></small>
+                    </div>
+                    <button class="btn btn-primary btn-full" type="submit">Send Message
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"></path></svg>
+                    </button>
+                    <p class="form-note">This static portfolio opens your email app with your message prefilled — no data is stored on a server.</p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div>
+                <a class="logo" href="#hero"><span class="logo-mark" aria-hidden="true">RP</span><span class="logo-text">Riya Pathak</span></a>
+                <p>Designed &amp; built with HTML, CSS and vanilla JavaScript.</p>
+            </div>
+            <nav class="footer-links" aria-label="Footer navigation">
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#portfolio">Works</a>
+                <a href="resume.html">Resume</a>
+                <a href="#contact">Contact</a>
+            </nav>
         </div>
-    </section>
-
-
-    <section id="portfolio">
-        <h2>Recent Works</h2>
-        <div class="gallery">
-            <div class="project">
-                <img src="images/p1.jpg">
-            </div>
-
-            <div class="project">
-                <img src="images/p2.jpg">
-            </div>
-
-            <div class="project">
-                <img src="images/p3.jpg">
-            </div>
-
-            <div class="project">
-                <img src="images/p4.jpg">
-            </div>
-
-            <div class="project">
-                <img src="images/p5.jpg">
-            </div>
-
-            <div class="project">
-                <img src="images/p6.jpg">
-            </div>
-
+        <div class="container footer-bottom">
+            <p>&copy; <span id="year">2026</span> Riya Pathak. All rights reserved.</p>
+            <a class="back-to-top" href="#hero">Back to top &uarr;</a>
         </div>
-
-    </section>
-
-
-    <section id="frame">
-        <h2>My Resume Preview</h2>
-        <iframe src="resume.html"></iframe>
-    </section>
-
-
-    <section id="contact">
-        <h2>Contact Me</h2>
-
-        <form>
-            <input type="text" placeholder="Name">
-            <input type="email" placeholder="Email">
-            <input type="text" placeholder="Subject">
-            <textarea placeholder="Message"></textarea>
-            <button>Send</button>
-        </form>
-    </section>
-
-
-    <footer>
-        <h3>Portfolio</h3>
-        <p>© 2026 All Rights Reserved</p>
     </footer>
 
+    <!-- Project detail modal -->
+    <div class="modal" id="project-modal" hidden>
+        <div class="modal-backdrop" data-close-modal></div>
+        <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <button class="modal-close icon-btn" type="button" data-close-modal aria-label="Close project details">&times;</button>
+            <img id="modal-image" alt="">
+            <div class="modal-content">
+                <span class="project-badge" id="modal-category"></span>
+                <h3 id="modal-title"></h3>
+                <p id="modal-description"></p>
+                <div class="project-tags" id="modal-tags"></div>
+                <a class="btn btn-primary" id="modal-demo" href="#" target="_blank" rel="noopener" hidden>View Live Project</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="script.js"></script>
 </body>
 </html>
