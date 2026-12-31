@@ -26,6 +26,9 @@
     --container: 1180px;
     --transition: 0.25s ease;
 }
+.hero h1 {
+    color: white;
+}
 
 [data-theme="dark"] {
     --bg: #171613;
